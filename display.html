@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Users</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+thead {
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+}
+
+th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+}
+
+/* Zebra striping */
+tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Hover effect */
+tbody tr:hover {
+    background: rgba(0,198,255,0.2);
+    transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Registered Users</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>👤 Name</th>
+                <th>📧 Email</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+</div>
+
+<script>
+const users = JSON.parse(localStorage.getItem("users")) || [];
+
+let rows = "";
+users.forEach(user => {
+    rows += `
+        <tr>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+        </tr>
+    `;
+});
+
+document.getElementById("data").innerHTML = rows;
+</script>
+
+</body>
+</html>
